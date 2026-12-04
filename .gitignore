@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Iteration test stamp (tools/test_changed.py)
+tools/.test-changed-stamp
+
+# Your own company: copy the *.example.json files and keep the copies local
+config/org-chart.json
+.env
+
+# Internal working notes of the desk this grew in (quotes, names, internal paths)
+PROGRESS.md
+ACCEPTANCE.md
+docs/UI_CONTRACT.md
+.bak*/
+
+# Character art of one particular desk; the repo ships public/sample-avatars instead
+assets/avatars/*.png
+
+# Your own harness list: copy config/harness-agents.example.json and keep the copy local
+config/harness-agents.json

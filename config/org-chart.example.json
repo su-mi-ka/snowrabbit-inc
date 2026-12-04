@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "comment": "Example chain of command. Copy to config/org-chart.json (kept out of git) and rename the seats to your own. One human owner at the top (role ceo). Handoffs between the same level or one level up/down can be forwarded by rule; skipping two or more levels always asks first. duty is free text shown on the roster.",
+  "policy": {
+    "autoForwardMaxLevelDistance": 1,
+    "skipLevelsRequireConfirm": 2,
+    "unknownRequiresConfirm": true,
+    "humanRoles": [
+      "ceo"
+    ],
+    "operatorId": "owner",
+    "directBoxTwoUpRoles": [
+      "president"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "owner",
+      "title": "Owner",
+      "role": "ceo",
+      "level": 0,
+      "reportsTo": null,
+      "kind": "human",
+      "duty": "Decides what ships. Sees only what the escalation rules let through.",
+      "match": {
+        "any": [
+          {
+            "ids": [
+              "human:owner"
+            ]
+          },
+          {
+            "nameEquals": "Owner"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coordinator",
+      "title": "Coordinator",
+      "role": "president",
+      "level": 1,
+      "reportsTo": "owner",
+      "kind": "agent",
+      "vessel": "Orchestrator",
+      "duty": "Starts and retires seats, splits the work, answers the team before the owner.",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "coordinator"
+            }
+          },
+          {
+            "nameRegex": "^Coordinator(\\(|$|/|\\s)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "builder",
+      "title": "Builder",
+      "role": "employee",
+      "level": 2,
+      "reportsTo": "coordinator",
+      "kind": "agent",
+      "vessel": "Codex",
+      "duty": "Writes the code on a worktree.",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "builder"
+            }
+          },
+          {
+            "nameRegex": "^Builder(\\(|$|/|\\s)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reviewer",
+      "title": "Reviewer",
+      "role": "employee",
+      "level": 2,
+      "reportsTo": "coordinator",
+      "kind": "agent",
+      "vessel": "Claude Code",
+      "duty": "Plans, designs and reviews.",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "reviewer"
+            }
+          },
+          {
+            "nameRegex": "^Reviewer(\\(|$|/|\\s)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "verifier",
+      "title": "Verifier",
+      "role": "employee",
+      "level": 2,
+      "reportsTo": "coordinator",
+      "kind": "agent",
+      "vessel": "OpenCode (local model)",
+      "duty": "Runs the checks and records the results.",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "verifier"
+            }
+          },
+          {
+            "nameRegex": "^Verifier(\\(|$|/|\\s)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helper",
+      "title": "Helper",
+      "role": "subordinate",
+      "level": 3,
+      "reportsTo": "builder",
+      "kind": "agent",
+      "vessel": "Codex",
+      "duty": "Small chores the builder hands down.",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "helper"
+            }
+          },
+          {
+            "nameRegex": "^Helper(\\(|$|/|\\s)"
+          }
+        ]
+      }
+    }
+  ]
+}

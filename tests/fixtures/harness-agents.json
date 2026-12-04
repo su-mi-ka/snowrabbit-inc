@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "comment": "ハーネスを持つ席の判定。名前の一部分だけでは決めない（例: 「フィオのウォレットは？」のような案件名はフィオ本人ではない）。ラベル・正規表現・席IDで足したり外したりできる。",
+  "agents": [
+    {
+      "id": "fio",
+      "title": "フィオ",
+      "match": {
+        "any": [
+          { "label": { "staff": "fio" } },
+          { "nameRegex": "^(フィオ|Fio)(（|\\(|$|｜|/)" }
+        ]
+      }
+    },
+    {
+      "id": "aria",
+      "title": "アリア",
+      "match": {
+        "any": [
+          { "label": { "staff": "aria" } },
+          { "nameRegex": "^アリア(（|\\(|$|｜|/)" }
+        ]
+      }
+    },
+    {
+      "id": "luna",
+      "title": "ルナ",
+      "match": {
+        "any": [
+          { "label": { "staff": "luna" } },
+          { "nameRegex": "^ルナ(（|\\(|$|｜|/)" }
+        ]
+      }
+    },
+    {
+      "id": "utera",
+      "title": "ウテラ",
+      "emphasizeResting": true,
+      "match": {
+        "any": [
+          { "label": { "staff": "utera" } },
+          { "nameRegex": "^ウテラ(（|\\(|$|｜|/)" }
+        ]
+      }
+    },
+    {
+      "id": "sora",
+      "title": "ソラ",
+      "match": {
+        "any": [
+          { "label": { "staff": "sora" } },
+          { "nameRegex": "^ソラ(（|\\(|$|｜|/)" }
+        ]
+      }
+    }
+  ]
+}

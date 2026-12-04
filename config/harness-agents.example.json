@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "comment": "Which seats carry a harness badge. Copy to config/harness-agents.json (kept out of git) and rename to your own seats; match by label, regex or seat id. Never match on a mere substring of a title (a task named after a person is not that person).",
+  "agents": [
+    {
+      "id": "coordinator",
+      "title": "Coordinator",
+      "match": {
+        "any": [
+          { "label": { "staff": "coordinator" } },
+          { "nameRegex": "^Coordinator(\\(|$|/|\\s)" }
+        ]
+      }
+    },
+    {
+      "id": "builder",
+      "title": "Builder",
+      "match": {
+        "any": [
+          { "label": { "staff": "builder" } },
+          { "nameRegex": "^Builder(\\(|$|/|\\s)" }
+        ]
+      }
+    },
+    {
+      "id": "reviewer",
+      "title": "Reviewer",
+      "match": {
+        "any": [
+          { "label": { "staff": "reviewer" } },
+          { "nameRegex": "^Reviewer(\\(|$|/|\\s)" }
+        ]
+      }
+    },
+    {
+      "id": "verifier",
+      "title": "Verifier",
+      "match": {
+        "any": [
+          { "label": { "staff": "verifier" } },
+          { "nameRegex": "^Verifier(\\(|$|/|\\s)" }
+        ]
+      }
+    }
+  ]
+}

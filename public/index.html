@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-text="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f6f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Snowrabbit.inc">
+  <title>Snowrabbit.inc</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./orchestration.css">
+</head>
+<body>
+  <div id="loading-shell" class="loading-shell" role="status"><h1 id="loading-brand"></h1><p id="loading-label">接続を確認しています…</p><div class="loading-lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <div id="login" class="login hidden">
+    <div class="lang-toggle login-lang" role="group">
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+    <h1 id="login-title"></h1>
+    <p id="login-lead"></p>
+    <form id="login-form" method="post" action="/api/login" autocomplete="on">
+    <label id="login-user-label" for="username">ユーザー名</label>
+    <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label id="login-pass-label" for="password">パスワード</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+    <button class="btn primary" id="login-btn" type="submit"></button>
+    <p id="login-error" class="error-banner hidden"></p>
+    </form>
+    <button type="button" class="flow-preview" id="flow-preview">見本を見る</button>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="app-header">
+      <div class="header-row">
+        <div class="board-brand"><img id="flow-brand-icon" src="./icon.svg" width="32" height="32" alt=""><h1 id="app-title"></h1><span id="demo-indicator" hidden></span></div>
+        <div class="header-actions"><button type="button" id="refresh" class="btn"></button><details class="header-menu"><summary aria-label="Menu">•••<span id="header-unread" class="header-unread hidden" aria-hidden="true"></span></summary><div class="header-tools">
+          <section id="header-reports" aria-live="polite"></section>
+          <button type="button" id="btn-redact" class="btn header-btn" aria-pressed="false"></button>
+          <button type="button" id="btn-workspace" class="btn header-btn"></button>
+          <details id="display-options">
+            <summary><span lang="en">Display</span><span lang="ja">表示設定</span></summary>
+            <div class="display-options-body">
+              <button type="button" class="btn" data-theme-toggle aria-pressed="false"><span lang="en">Dark theme</span><span lang="ja">暗い配色</span></button>
+              <button type="button" class="btn" data-text-toggle aria-pressed="false"><span lang="en">Large text</span><span lang="ja">大きい文字</span></button>
+              <button type="button" class="btn" data-reset-appearance><span lang="en">Reset display</span><span lang="ja">標準に戻す</span></button>
+            </div>
+          </details>
+          <section id="connection-tools" class="connection-tools" aria-label="接続と表示"></section>
+          <div class="lang-toggle" role="group">
+            <button type="button" data-lang="ja">日本語</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div></details></div>
+      </div>
+      <div class="sub" id="app-tagline"></div>
+      <div class="connection">
+        <span id="conn-dot" class="dot"></span>
+        <span id="conn-label"></span>
+      </div>
+    </header>
+    <div id="error" class="error-banner hidden"></div>
+    
+    <div id="counts" class="counts"></div>
+
+    <section id="panel-now" class="panel active">
+      <div id="flow-root" class="flow">
+        <section id="flow-summary" class="flow-summary" aria-labelledby="priority-title">
+          <header class="flow-summary-head">
+            <p class="flow-label"><span lang="en">For your decision</span><span lang="ja">あなたに届いた判断</span></p>
+            <span id="mode-label" class="flow-source"></span>
+            <button type="button" id="mode-switch" class="flow-mode-switch"><span lang="en">View sample</span><span lang="ja">見本を見る</span></button>
+          </header>
+          <h2 id="priority-title"></h2>
+          <p id="priority-reason"></p>
+          <div id="trace-list" class="flow-totals"></div>
+          <div class="flow-source-line"><span id="trace-source-label" class="flow-source"></span><time id="snapshot-time"></time></div>
+        </section>
+        <nav class="flow-jumps">
+          <a href="#team-heading"><span lang="en">Agents</span><span lang="ja">担当者</span></a>
+          <a href="#handoffs"><span lang="en">Handoffs</span><span lang="ja">受け渡し</span></a>
+          <a href="#routing"><span lang="en">Reports</span><span lang="ja">報告</span></a>
+        </nav>
+        <section class="flow-card" id="handoffs" aria-labelledby="handoffs-heading">
+          <header class="flow-card-head">
+            <h2 id="handoffs-heading"><span lang="en">Handoffs</span><span lang="ja">席の受け渡し</span></h2>
+            <span id="handoff-count" class="flow-count"></span><span id="handoffs-source" class="flow-source"></span>
+          </header>
+          <div id="handoff-list" class="flow-list"></div>
+        </section>
+        <section class="flow-card" id="routing" aria-labelledby="routing-heading">
+          <header class="flow-card-head">
+            <h2 id="routing-heading"><span lang="en">Report routing</span><span lang="ja">報告の振り分け</span></h2>
+            <span id="routing-count" class="flow-count"></span><span id="routing-source" class="flow-source"></span>
+          </header>
+          <div id="routing-list" class="flow-list"></div>
+        </section>
+      </div>
+      <div id="now-root"></div>
+    </section>
+    <section id="panel-bench" class="panel">
+      <div id="bench-root"></div>
+<div id="io-root"></div>
+    </section>
+    <section id="panel-settings" class="panel">
+      <div id="settings-root"></div>
+    </section>
+
+    <div id="event-ticker" class="event-ticker" hidden></div>
+    <nav class="nav nav-3">
+      <button type="button" data-panel="now" class="active" id="nav-now">いま</button>
+      <button type="button" data-panel="bench" id="nav-bench">作業台</button>
+      <button type="button" data-panel="settings" id="nav-settings">設定</button>
+    </nav>
+  </div>
+
+  <div id="modal-back" class="modal-back hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="workspace" class="workspace hidden" hidden>
+    <div class="workspace-frame">
+      <div class="workspace-watermark" aria-hidden="true"></div>
+      <button type="button" id="workspace-exit" class="workspace-exit"></button>
+      <div id="workspace-cast" class="workspace-cast"></div>
+      <div id="workspace-ticker" class="event-ticker workspace-ticker" hidden></div>
+    </div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script src="./connection.js"></script>
+  <script src="./orchestration-config.js"></script>
+  <script src="./orchestration-data.js"></script>
+  <script src="./orchestration.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "comment": "What reaches the human owner. First matching rule wins, otherwise the default. then: urgent (show now) / batch (keep for the digest) / drop (record only). Conditions: kind, via, from, fromRole, fromKind, outcome, textAny, textNone — each a list. See paseo_mobile/escalation.py. The shipped rules drop nothing: add drop rules for what you never want to see.",
+  "rules": [
+    {
+      "id": "error-stops-work",
+      "when": {"kind": ["report"], "outcome": ["error"]},
+      "then": "urgent",
+      "reason": "作業がエラーで止まった。人が見ないと先へ進まない"
+    },
+    {
+      "id": "waiting-for-permission",
+      "when": {"kind": ["permission"]},
+      "then": "urgent",
+      "reason": "席が許可を待って止まっている"
+    },
+    {
+      "id": "lead-asks-for-a-decision",
+      "when": {"kind": ["ask"], "fromRole": ["president"]},
+      "then": "urgent",
+      "reason": "統括からの決裁の依頼"
+    },
+    {
+      "id": "ask-without-the-lead",
+      "when": {"kind": ["ask"]},
+      "then": "batch",
+      "reason": "統括を通っていない上申は、まとめて上げる（統括が先に読む）"
+    },
+    {
+      "id": "work-finished",
+      "when": {"kind": ["report"], "outcome": ["done"]},
+      "then": "batch",
+      "reason": "完了の報告は、まとめて読む"
+    }
+  ],
+  "default": {
+    "then": "batch",
+    "reason": "規則に当たらない物は落とさず、まとめて上げる"
+  }
+}

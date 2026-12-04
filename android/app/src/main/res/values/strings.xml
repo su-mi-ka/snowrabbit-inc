@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Snowrabbit.inc</string>
+    <string name="need_url">Enter the address of your Snowrabbit.inc board (https only).</string>
+    <string name="setup_hint">Change the board address. Your login stays until you clear the app data.</string>
+    <string name="open">Open</string>
+    <string name="https_only">Use an https:// address with a host name.</string>
+    <string name="load_failed">Could not load the board: %1$s</string>
+    <string name="ssl_failed">The certificate was rejected. Use the https address served by your tailnet or a valid certificate.</string>
+    <string name="setup_footer">SnowRabbit Works · Snowrabbit.inc</string>
+    <string name="shortcut_setup_short">Change server</string>
+    <string name="shortcut_setup_long">Change the board address</string>
+    <string name="reports_channel">Completion reports</string>
+    <string name="report_title">%1$s: %2$s</string>
+    <string name="outcome_done">done</string>
+    <string name="outcome_error">error</string>
+    <string name="outcome_closed">closed</string>
+    <string name="reports_more">%1$d more reports</string>
+</resources>

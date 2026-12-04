@@ -1,0 +1,18 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowrabbit.inc</title>
+  <script>
+    // Bookmarks from the standalone view now open the same board as the app.
+    const board = new URL("./", location.href);
+    const previous = new URL(location.href);
+    if (previous.searchParams.get("demo") === "1") board.searchParams.set("demo", "1");
+    const lang = previous.searchParams.get("lang");
+    if (lang === "ja" || lang === "en") board.searchParams.set("lang", lang);
+    location.replace(board.href);
+  </script>
+</head>
+<body><a href="./">Snowrabbit.inc</a></body>
+</html>

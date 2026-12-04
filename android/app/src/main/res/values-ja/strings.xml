@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Snowrabbit.inc</string>
+    <string name="need_url">Snowrabbit.inc のボードの住所を入れてください（https だけ）。</string>
+    <string name="setup_hint">ボードの住所を変えます。ログインはアプリのデータを消すまで残ります。</string>
+    <string name="open">開く</string>
+    <string name="https_only">https:// で始まる、ホスト名の付いた住所にしてください。</string>
+    <string name="load_failed">ボードを読み込めませんでした: %1$s</string>
+    <string name="ssl_failed">証明書が受け入れられませんでした。tailnet で配っている https の住所か、正しい証明書を使ってください。</string>
+    <string name="setup_footer">SnowRabbit Works · Snowrabbit.inc</string>
+    <string name="shortcut_setup_short">接続先を変える</string>
+    <string name="shortcut_setup_long">ボードの住所を変える</string>
+    <string name="reports_channel">完了の報告</string>
+    <string name="report_title">%1$s：%2$s</string>
+    <string name="outcome_done">完了</string>
+    <string name="outcome_error">エラー</string>
+    <string name="outcome_closed">終了</string>
+    <string name="reports_more">ほか %1$d 件の報告</string>
+</resources>

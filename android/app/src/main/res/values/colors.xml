@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same palette as public/icon.svg and public/styles.css -->
+    <color name="ink">#1c1b18</color>
+    <color name="accent">#e89ab0</color>
+    <color name="ic_launcher_background">#1c1b18</color>
+</resources>

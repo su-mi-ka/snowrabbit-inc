@@ -1,0 +1,13 @@
+{
+  "name": "Snowrabbit.inc",
+  "short_name": "Snowrabbit.inc",
+  "description": "Paseo で動く組織の作業状態を、スマホから見て操作する",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#12110f",
+  "theme_color": "#12110f",
+  "lang": "ja",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

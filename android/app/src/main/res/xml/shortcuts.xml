@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="setup"
+        android:shortcutLongLabel="@string/shortcut_setup_long"
+        android:shortcutShortLabel="@string/shortcut_setup_short">
+        <intent
+            android:action="works.snowrabbit.grokinc.SETUP"
+            android:targetClass="works.snowrabbit.grokinc.MainActivity"
+            android:targetPackage="works.snowrabbit.grokinc" />
+    </shortcut>
+</shortcuts>

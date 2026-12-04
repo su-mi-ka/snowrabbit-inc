@@ -1,0 +1,17 @@
+{
+  "comment": "App display name is Snowrabbit.inc (owner's decision 2026-12-02 03:31: \"正式名称決定 Snowrabbit.inc\"; earlier working name grok.inc). English-market brand is SnowRabbit Works. Author and seller: SnowRabbit. Change this file only to rename the app or update brand fields.",
+  "name": "Snowrabbit.inc",
+  "nameEn": "Snowrabbit.inc",
+  "avatarsDir": "assets/avatars",
+  "avatars": {
+    "fio": "fio.png",
+    "aria": "aria.png",
+    "luna": "luna.png",
+    "utera": "utera.png",
+    "sora": "sora.png",
+    "sakura": "sakura.png"
+  },
+  "brand": "SnowRabbit Works",
+  "author": "SnowRabbit",
+  "seller": "SnowRabbit"
+}

@@ -1,0 +1,4 @@
+{
+  "comment": "Private names still in shipping files. Empty: every shipping file is clean. Add an entry only while a known hit is being fixed; tests fail if an entry is stale or a new hit appears.",
+  "files": {}
+}

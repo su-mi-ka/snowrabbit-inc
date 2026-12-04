@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "comment": "Test fixture: a nine-seat company (owner > fio > five staff > four bot seats). Tests load this file, not config/org-chart.json, so they pass on a fresh clone.",
+  "policy": {
+    "autoForwardMaxLevelDistance": 1,
+    "skipLevelsRequireConfirm": 2,
+    "unknownRequiresConfirm": true,
+    "humanRoles": [
+      "ceo"
+    ],
+    "operatorId": "owner"
+  },
+  "nodes": [
+    {
+      "id": "owner",
+      "title": "オーナー",
+      "role": "ceo",
+      "level": 0,
+      "reportsTo": null,
+      "kind": "human",
+      "match": {
+        "any": [
+          {
+            "ids": [
+              "human:owner"
+            ]
+          },
+          {
+            "nameEquals": "オーナー"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fio",
+      "title": "フィオ",
+      "role": "president",
+      "level": 1,
+      "reportsTo": "owner",
+      "kind": "agent",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "fio"
+            }
+          },
+          {
+            "nameRegex": "^(フィオ|Fio)(（|\\(|$|｜|/)"
+          }
+        ]
+      },
+      "vessel": "統括"
+    },
+    {
+      "id": "aria",
+      "title": "アリア",
+      "role": "employee",
+      "level": 2,
+      "reportsTo": "fio",
+      "kind": "agent",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "aria"
+            }
+          },
+          {
+            "nameRegex": "^アリア(（|\\(|$|｜|/)"
+          }
+        ]
+      },
+      "vessel": "Claude Code"
+    },
+    {
+      "id": "luna",
+      "title": "ルナ",
+      "role": "employee",
+      "level": 2,
+      "reportsTo": "fio",
+      "kind": "agent",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "luna"
+            }
+          },
+          {
+            "nameRegex": "^ルナ(（|\\(|$|｜|/)"
+          }
+        ]
+      },
+      "vessel": "Codex"
+    },
+    {
+      "id": "utera",
+      "title": "ウテラ",
+      "role": "employee",
+      "level": 2,
+      "reportsTo": "fio",
+      "kind": "agent",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "utera"
+            }
+          },
+          {
+            "nameRegex": "^ウテラ(（|\\(|$|｜|/)"
+          }
+        ]
+      },
+      "vessel": "OpenCode（手元の122B）"
+    },
+    {
+      "id": "sora",
+      "title": "ソラ",
+      "role": "employee",
+      "level": 2,
+      "reportsTo": "fio",
+      "kind": "agent",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "sora"
+            }
+          },
+          {
+            "label": {
+              "staff": "antigravity"
+            }
+          },
+          {
+            "nameRegex": "^(ソラ|Antigravity)(（|\\(|$|｜|/)"
+          }
+        ]
+      },
+      "vessel": "Antigravity（Gemini）"
+    },
+    {
+      "id": "sakura",
+      "title": "サクラ",
+      "role": "employee",
+      "level": 2,
+      "reportsTo": "fio",
+      "kind": "grokbot",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "sakura"
+            }
+          },
+          {
+            "nameRegex": "^サクラ(（|\\(|$|｜|/)"
+          }
+        ]
+      },
+      "vessel": "Grok Bot"
+    },
+    {
+      "id": "maos",
+      "title": "MAOS",
+      "role": "employee",
+      "level": 3,
+      "reportsTo": "sakura",
+      "kind": "grokbot",
+      "vessel": "Grok Bot",
+      "match": {
+        "any": [
+          {
+            "label": {
+              "staff": "maos"
+            }
+          },
+          {
+            "nameRegex": "^(MAOS|Maos|マオス)(（|\\(|$|｜|/|\\s)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "io-system",
+      "title": "イオ",
+      "role": "employee",
+      "level": 3,
+      "reportsTo": "sakura",
+      "kind": "grokbot",
+      "vessel": "Grok Bot",
+      "match": {
+        "any": [
+          {
+            "ids": [
+              "io-system"
+            ]
+          },
+          {
+            "nameEquals": "イオ"
+          },
+          {
+            "nameRegex": "^(イオ|Io|IO)(（|\\(|$|｜|/|\\s)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dialoguepen",
+      "title": "Dialoguepen",
+      "role": "employee",
+      "level": 3,
+      "reportsTo": "sakura",
+      "kind": "grokbot",
+      "vessel": "Grok Bot",
+      "match": {
+        "any": [
+          {
+            "ids": [
+              "dialoguepen"
+            ]
+          },
+          {
+            "nameEquals": "Dialoguepen"
+          },
+          {
+            "nameRegex": "^(Dialoguepen|ダイアログペン)(（|\\(|$|｜|/|\\s)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tillerkit",
+      "title": "Tillerkit",
+      "role": "employee",
+      "level": 3,
+      "reportsTo": "sakura",
+      "kind": "grokbot",
+      "vessel": "Grok Bot",
+      "match": {
+        "any": [
+          {
+            "ids": [
+              "tillerkit"
+            ]
+          },
+          {
+            "nameEquals": "Tillerkit"
+          },
+          {
+            "nameRegex": "^(Tillerkit|ティラーキット)(（|\\(|$|｜|/|\\s)"
+          }
+        ]
+      }
+    }
+  ]
+}

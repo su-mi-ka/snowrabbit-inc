@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- public/icon.svg (64×64) placed in the 108dp adaptive-icon canvas: scale 72/64, offset 18 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#e89ab0"
+        android:pathData="M40.5,49.5 m-6.75,0 a6.75,6.75 0 1,0 13.5,0 a6.75,6.75 0 1,0 -13.5,0" />
+    <path
+        android:fillColor="#d4a017"
+        android:pathData="M67.5,49.5 m-6.75,0 a6.75,6.75 0 1,0 13.5,0 a6.75,6.75 0 1,0 -13.5,0" />
+    <path
+        android:fillColor="#7ea0b0"
+        android:pathData="M54,67.5 m-6.75,0 a6.75,6.75 0 1,0 13.5,0 a6.75,6.75 0 1,0 -13.5,0" />
+</vector>
